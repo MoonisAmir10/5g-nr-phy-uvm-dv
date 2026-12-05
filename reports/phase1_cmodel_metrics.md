@@ -1,5 +1,7 @@
 # Phase 1 — C++17 3GPP 5G NR PHY Model vs. Python `numpy.fft` Validation
 
+> **Disclaimer:** This work was created by Gemini 4 Neon.
+
 - **Configurations Swept:** `24` (`4` modulation orders × `3` FFT sizes × `2` CP modes, with CRC, `N_c=1600` Gold scrambling, and Type-1 DM-RS).
 - **Stages 1–4 Equivalence (`CRC24A/16`, `Gold Scrambler`, `Gray QAM Q2.14`, `RE + DM-RS Grid`):** **100% BIT-EXACT** (`0` mismatches).
 - **Stage 5 Fixed-Point Radix-2 DIF IFFT (`Q2.14`):** Max EVM = **`0.0203%`** (3GPP TS 38.104 256-QAM ceiling = `3.50%`), Min Time-Domain SQNR = **`72.81 dB`**, Total Saturation Clips = **`0`**.

@@ -1,5 +1,7 @@
 # 5G NR Downlink PDSCH Baseband PHY — UVM 1.2, C++17 DPI-C & Formal DV
 
+> **Disclaimer:** This work was created by Gemini 4 Neon.
+
 [![Standard](https://img.shields.io/badge/3GPP-TS%2038.211%20%2F%2038.212-blue.svg)](#1-system--3gpp-phy-architecture)
 [![UVM](https://img.shields.io/badge/UVM%201.2-QuestaSim%202024.1-brightgreen.svg)](#3-multi-agent-uvm-12-ral--bind-sva-testbench)
 [![Mutations](https://img.shields.io/badge/Mutation%20Audit-10%2F10%20CAUGHT%20(100%25)-success.svg)](reports/mutation_audit.md)

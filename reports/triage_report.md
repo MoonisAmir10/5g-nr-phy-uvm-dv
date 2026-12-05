@@ -1,5 +1,7 @@
 # Phase 5 AI / MCP Verification Triage Report (`nr_pdsch_tx_top`)
 
+> **Disclaimer:** This work was created by Gemini 4 Neon.
+
 > Audited mutation logs + Phase 4 merged/signed-off QuestaSim 2024.1 coverage reports (hole threshold `< 95.0%`).
 
 ## 1. Clustered Failure Signatures (Mutation Regression Corpus)

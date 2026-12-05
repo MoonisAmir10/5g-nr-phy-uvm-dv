@@ -1,5 +1,7 @@
 # Phase 4 Coverage Closure Report (`nr_pdsch_tx_top`)
 
+> **Disclaimer:** This work was created by Gemini 4 Neon.
+
 > Merged 7-run QuestaSim 2024.1 UCDB (`build/questa/phase4/phase4_merged.ucdb` raw; `phase4_signedoff.ucdb` with `sim/phase4_exclusions.do` applied): `nr_ral_test`, `nr_directed_phy_test`, `nr_cdv_closure_test`, `nr_error_corner_test`, and 3 seeds `101/202/303` of `nr_rand_stress_test`.
 
 ## 1. Aggregate RTL & Functional Closure Metrics (`u_dut`)

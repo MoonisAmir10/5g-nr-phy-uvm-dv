@@ -1,5 +1,7 @@
 # 5G NR PDSCH Baseband Transmitter — Design Verification Plan (`dv_plan.md`)
 
+> **Disclaimer:** This work was created by Gemini 4 Neon.
+
 > **DUT:** `nr_pdsch_tx_top` (`docs/nr_phy_spec.md`)
 > **Verification Flow:** Hybrid **QuestaSim 2024.1 (Windows Host)** for UVM 1.2 + RAL + Constrained-Random + SVA + UCDB + **WSL Open-Source Companion** (`C++17`, `Verilator 5.054`, `Yosys`, `SymbiYosys`, `Python 3`/`pytest`)
 

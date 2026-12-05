@@ -1,5 +1,7 @@
 # 3GPP 5G NR PDSCH Baseband Transmitter — C++17 DPI-C Reference Model & Multi-Agent UVM 1.2 Design Verification (`nr_pdsch_tx_top`)
 
+> **Disclaimer:** This work was created by Gemini 4 Neon.
+
 > **Project Root:** `projects/5g-nr-phy-uvm-dv/`
 > **Target Role Alignment:** Apple Role `200697482` — *Early Career - Design Verification Engineer for Cellular Baseband (m/f/d)* (Munich, Hardware Engineering)
 > **DUT Scope:** 3GPP TS 38.211 / TS 38.212 **5G NR Downlink PDSCH Baseband Transmitter** (`AXI4-Lite` CSRs + `AXI4-Stream` Transport Block In → `CRC24A/16` → `Gold Scrambler` → `QPSK/16/64/256-QAM Mapper` → `RE + DM-RS Pilot Mapper` → `64/128/256-pt Radix-2² SDF IFFT + Cyclic Prefix Inserter` → `AXI4-Stream Q1.15 I/Q Out` + `IRQ`)

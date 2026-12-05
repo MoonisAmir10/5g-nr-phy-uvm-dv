@@ -1,5 +1,7 @@
 # Verification & Synthesis Signoff Report — `nr_pdsch_tx_top`
 
+> **Disclaimer:** This work was created by Gemini 4 Neon.
+
 **Target Standard:** 3GPP TS 38.211 / TS 38.212 5G NR Downlink PDSCH Baseband Transmitter  
 **Signoff Simulators / EDA:** Windows QuestaSim 2024.1 (UVM 1.2 + DPI-C + UCDB), Verilator 5.054, SymbiYosys (`yowasp-sby` + `abc bmc3`), Yosys 0.71+ (`read_slang`)
 

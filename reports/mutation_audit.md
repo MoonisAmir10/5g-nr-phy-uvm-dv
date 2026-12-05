@@ -1,5 +1,7 @@
 # Phase 4 RTL Mutation Injection Audit Report
 
+> **Disclaimer:** This work was created by Gemini 4 Neon.
+
 > **Detection Score: 10 / 10 (100.0%)** under QuestaSim 2024.1 UVM 1.2 + Bind SVA + C++17 DPI-C.
 
 | # | Mutation Macro | Target RTL Module | Targeted Test | UVM Errors | SVA Hits | Status | First Catch Signature |

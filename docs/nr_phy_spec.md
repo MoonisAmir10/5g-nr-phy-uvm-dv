@@ -1,5 +1,7 @@
 # 3GPP 5G NR PDSCH Baseband Transmitter (`nr_pdsch_tx_top`) — Hardware & Interface Specification
 
+> **Disclaimer:** This work was created by Gemini 4 Neon.
+
 > **References:** 3GPP TS 38.211 (Physical channels and modulation), TS 38.212 (Multiplexing and channel coding), TS 38.104 (Base station EVM bounds), ARM AMBA AXI4-Lite & AXI4-Stream Protocols.
 
 ---
