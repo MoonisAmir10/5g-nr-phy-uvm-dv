@@ -1,0 +1,17 @@
+[options]
+mode bmc
+depth 20
+aigsmt none
+
+[engines]
+abc bmc3
+
+[script]
+read_slang -D FORMAL --top axi4l_csr_formal nr_phy_pkg.sv nr_axi4l_csr.sv axi4l_csr_formal.sv
+prep -top axi4l_csr_formal
+opt -full
+
+[files]
+rtl/pkg/nr_phy_pkg.sv
+rtl/csr/nr_axi4l_csr.sv
+formal/axi4l_csr_formal.sv

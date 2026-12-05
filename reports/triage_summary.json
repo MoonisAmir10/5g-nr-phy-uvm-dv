@@ -1,0 +1,562 @@
+{
+  "threshold_pct": 95.0,
+  "failure_clusters_count": 13,
+  "coverage_holes_count": 18,
+  "failure_clusters": [
+    {
+      "cluster_id": "CL-1ec2a60a",
+      "category": "RTL_DATAPATH_IFFT_IQ",
+      "normalized_signature": "UVM_ERROR src/tb/uvm/env/nr_scoreboard.sv(65) @ <TIME>: uvm_test_top.env.sb [SB_DATA] Word mismatch tap=0 idx=<VAL> got=<VAL> exp=<VAL>",
+      "suspected_rtl": [
+        "rtl/phy/nr_ifft_cp.sv",
+        "rtl/top/nr_pdsch_tx_top.sv"
+      ],
+      "triage_hint": "End-to-end IQ output mismatch; inspect Radix-2^2 twiddle sign/conjugation, Q2.14 saturation, and CP indexing.",
+      "hit_count": 63,
+      "affected_logs": [
+        "mut_BUG_CRC_POLY.log",
+        "mut_BUG_DMRS_POS.log",
+        "mut_BUG_IFFT_CONJ.log",
+        "mut_BUG_IFFT_OVF_WRAP.log",
+        "mut_BUG_QAM256_SCALE.log",
+        "mut_BUG_SCRAM_CINIT.log",
+        "mut_BUG_SCRAM_NC_OFF1.log"
+      ],
+      "sample_raw_line": "UVM_ERROR src/tb/uvm/env/nr_scoreboard.sv(65) @ 32795000: uvm_test_top.env.sb [SB_DATA] Word mismatch tap=0 idx=69 got=0x05960224 exp=0x0ad500eb"
+    },
+    {
+      "cluster_id": "CL-4736dd1d",
+      "category": "PHY_PROTOCOL_SVA",
+      "normalized_signature": "UVM_ERROR src/tb/uvm/env/nr_scoreboard.sv(50) @ <TIME>: uvm_test_top.env.sb [SB_LEN] Length mismatch (tap=0 loopback=0): got=<VAL> exp=<VAL>",
+      "suspected_rtl": [
+        "rtl/phy/nr_ifft_cp.sv",
+        "rtl/common/axis_skid_buf.sv"
+      ],
+      "triage_hint": "PHY beat count, TLAST, or TUSER[7] slot-start invariant violated under SVA / scoreboard length check.",
+      "hit_count": 20,
+      "affected_logs": [
+        "mut_BUG_CP_DROP1.log"
+      ],
+      "sample_raw_line": "UVM_ERROR src/tb/uvm/env/nr_scoreboard.sv(50) @ 32755000: uvm_test_top.env.sb [SB_LEN] Length mismatch (tap=0 loopback=0): got=269 exp=273"
+    },
+    {
+      "cluster_id": "CL-16159ff3",
+      "category": "RTL_DATAPATH_RE_DMRS",
+      "normalized_signature": "UVM_ERROR src/tb/uvm/env/nr_scoreboard.sv(65) @ <TIME>: uvm_test_top.env.sb [SB_DATA] Word mismatch tap=4 idx=<VAL> got=<VAL> exp=<VAL>",
+      "suspected_rtl": [
+        "rtl/phy/nr_re_dmrs_mapper.sv"
+      ],
+      "triage_hint": "Stage-4 RE/DM-RS grid tap mismatch; check even/odd pilot subcarrier placement and PRB offset skip.",
+      "hit_count": 19,
+      "affected_logs": [
+        "mut_BUG_CRC_POLY.log",
+        "mut_BUG_DMRS_POS.log",
+        "mut_BUG_SCRAM_CINIT.log",
+        "mut_BUG_SCRAM_NC_OFF1.log"
+      ],
+      "sample_raw_line": "UVM_ERROR src/tb/uvm/env/nr_scoreboard.sv(65) @ 15875000: uvm_test_top.env.sb [SB_DATA] Word mismatch tap=4 idx=221 got=0x316109e0 exp=0xce9fe260"
+    },
+    {
+      "cluster_id": "CL-63653d1c",
+      "category": "PHY_PROTOCOL_SVA",
+      "normalized_signature": "** Error: [NR_PHY_SVA] IQ slot beat count mismatch on TLAST: got=<VAL> exp=<VAL>",
+      "suspected_rtl": [
+        "rtl/phy/nr_ifft_cp.sv",
+        "rtl/common/axis_skid_buf.sv"
+      ],
+      "triage_hint": "PHY beat count, TLAST, or TUSER[7] slot-start invariant violated under SVA / scoreboard length check.",
+      "hit_count": 19,
+      "affected_logs": [
+        "mut_BUG_CP_DROP1.log"
+      ],
+      "sample_raw_line": "** Error: [NR_PHY_SVA] IQ slot beat count mismatch on TLAST: got=270 exp=273"
+    },
+    {
+      "cluster_id": "CL-f76bd798",
+      "category": "RTL_DATAPATH_QAM",
+      "normalized_signature": "UVM_ERROR src/tb/uvm/env/nr_scoreboard.sv(65) @ <TIME>: uvm_test_top.env.sb [SB_DATA] Word mismatch tap=3 idx=<VAL> got=<VAL> exp=<VAL>",
+      "suspected_rtl": [
+        "rtl/phy/nr_qam_mapper.sv"
+      ],
+      "triage_hint": "Stage-3 QAM symbol tap mismatch; check Q2.14 constellation LUT scaling and Gray bit-tuple slicing.",
+      "hit_count": 14,
+      "affected_logs": [
+        "mut_BUG_CRC_POLY.log",
+        "mut_BUG_SCRAM_CINIT.log",
+        "mut_BUG_SCRAM_NC_OFF1.log"
+      ],
+      "sample_raw_line": "UVM_ERROR src/tb/uvm/env/nr_scoreboard.sv(65) @ 4665000: uvm_test_top.env.sb [SB_DATA] Word mismatch tap=3 idx=60 got=0xe2601da0 exp=0xe260ce9f"
+    },
+    {
+      "cluster_id": "CL-16c34dad",
+      "category": "EVM_CONSTELLATION_MISMATCH",
+      "normalized_signature": "UVM_ERROR src/tb/uvm/env/nr_scoreboard.sv(100) @ <TIME>: uvm_test_top.env.sb [SB_EVM] RTL vs C-Model EVM mismatch: rtl=<VAL> ref=<VAL>",
+      "suspected_rtl": [
+        "rtl/phy/nr_qam_mapper.sv",
+        "rtl/phy/nr_ifft_cp.sv"
+      ],
+      "triage_hint": "Downlink IQ EVM or constellation power deviated from C++17 reference beyond unclipped tolerance.",
+      "hit_count": 11,
+      "affected_logs": [
+        "mut_BUG_CRC_POLY.log",
+        "mut_BUG_DMRS_POS.log",
+        "mut_BUG_IFFT_CONJ.log",
+        "mut_BUG_IFFT_OVF_WRAP.log",
+        "mut_BUG_QAM256_SCALE.log"
+      ],
+      "sample_raw_line": "UVM_ERROR src/tb/uvm/env/nr_scoreboard.sv(100) @ 32795000: uvm_test_top.env.sb [SB_EVM] RTL vs C-Model EVM mismatch: rtl=36.7975% ref=0.0133%"
+    },
+    {
+      "cluster_id": "CL-5c3b298c",
+      "category": "RTL_DATAPATH_SCRAM",
+      "normalized_signature": "UVM_ERROR src/tb/uvm/env/nr_scoreboard.sv(65) @ <TIME>: uvm_test_top.env.sb [SB_DATA] Word mismatch tap=2 idx=<VAL> got=<VAL> exp=<VAL>",
+      "suspected_rtl": [
+        "rtl/phy/nr_gold_scrambler.sv"
+      ],
+      "triage_hint": "Stage-2 Gold scrambler tap mismatch; check Nc=1600 offset, c_init RNTI/N_ID bit mapping, and symbol re-init.",
+      "hit_count": 11,
+      "affected_logs": [
+        "mut_BUG_CRC_POLY.log",
+        "mut_BUG_SCRAM_CINIT.log",
+        "mut_BUG_SCRAM_NC_OFF1.log"
+      ],
+      "sample_raw_line": "UVM_ERROR src/tb/uvm/env/nr_scoreboard.sv(65) @ 1805000: uvm_test_top.env.sb [SB_DATA] Word mismatch tap=2 idx=11 got=0xd86062a7 exp=0x0b725ea7"
+    },
+    {
+      "cluster_id": "CL-ccf7a951",
+      "category": "EVM_CONSTELLATION_MISMATCH",
+      "normalized_signature": "UVM_ERROR src/tb/uvm/env/nr_scoreboard.sv(108) @ <TIME>: uvm_test_top.env.sb [SB_EVM] Unclipped EVM exceeds limit: <PCT>%",
+      "suspected_rtl": [
+        "rtl/phy/nr_qam_mapper.sv",
+        "rtl/phy/nr_ifft_cp.sv"
+      ],
+      "triage_hint": "Downlink IQ EVM or constellation power deviated from C++17 reference beyond unclipped tolerance.",
+      "hit_count": 7,
+      "affected_logs": [
+        "mut_BUG_CRC_POLY.log",
+        "mut_BUG_DMRS_POS.log",
+        "mut_BUG_IFFT_CONJ.log",
+        "mut_BUG_QAM256_SCALE.log"
+      ],
+      "sample_raw_line": "UVM_ERROR src/tb/uvm/env/nr_scoreboard.sv(108) @ 32795000: uvm_test_top.env.sb [SB_EVM] Unclipped EVM exceeds limit: 36.7975%"
+    },
+    {
+      "cluster_id": "CL-616ea7b4",
+      "category": "PHY_PROTOCOL_SVA",
+      "normalized_signature": "** Error: [NR_PHY_SVA] TUSER[7] slot_start mismatch at beat <N>",
+      "suspected_rtl": [
+        "rtl/phy/nr_ifft_cp.sv",
+        "rtl/common/axis_skid_buf.sv"
+      ],
+      "triage_hint": "PHY beat count, TLAST, or TUSER[7] slot-start invariant violated under SVA / scoreboard length check.",
+      "hit_count": 2,
+      "affected_logs": [
+        "mut_BUG_AXIS_STALL_DUP.log"
+      ],
+      "sample_raw_line": "** Error: [NR_PHY_SVA] TUSER[7] slot_start mismatch at beat 1"
+    },
+    {
+      "cluster_id": "CL-b20bb3b8",
+      "category": "SB_SLOT_FAIL",
+      "normalized_signature": "UVM_ERROR src/tb/uvm/env/nr_scoreboard.sv(126) @ <TIME>: uvm_test_top.env.sb [SB_FAIL] Scoreboard recorded <N> failing slot(s)",
+      "suspected_rtl": [
+        "tb/uvm/env/nr_scoreboard.sv"
+      ],
+      "triage_hint": "End-of-test scoreboard summary flagged failing slots.",
+      "hit_count": 1,
+      "affected_logs": [
+        "mut_BUG_IFFT_OVF_WRAP.log"
+      ],
+      "sample_raw_line": "UVM_ERROR src/tb/uvm/env/nr_scoreboard.sv(126) @ 398075000: uvm_test_top.env.sb [SB_FAIL] Scoreboard recorded 2 failing slot(s)"
+    },
+    {
+      "cluster_id": "CL-c8e4c46f",
+      "category": "RAL_CSR_MISMATCH",
+      "normalized_signature": "UVM_ERROR src/tb/uvm/seq/nr_vseqs.sv(221) @ <TIME>: uvm_test_top.env.v_sqr@@seq [RAL_W1C] irq_o remained high after W1C clear",
+      "suspected_rtl": [
+        "rtl/csr/nr_axi4l_csr.sv"
+      ],
+      "triage_hint": "AXI4-Lite CSR reset, W1C sticky clear, or read/write mirror mismatch against nr_reg_block.",
+      "hit_count": 1,
+      "affected_logs": [
+        "mut_BUG_CSR_W1C_STICKY.log"
+      ],
+      "sample_raw_line": "UVM_ERROR src/tb/uvm/seq/nr_vseqs.sv(221) @ 16525000: uvm_test_top.env.v_sqr@@seq [RAL_W1C] irq_o remained high after W1C clear"
+    },
+    {
+      "cluster_id": "CL-df1bd0f4",
+      "category": "TIMEOUT_OR_FATAL",
+      "normalized_signature": "UVM_FATAL src/tb/uvm/seq/nr_vseqs.sv(114) @ <TIME>: uvm_test_top.env.v_sqr@@seq [TIMEOUT] Timed out waiting for slot irq_o",
+      "suspected_rtl": [
+        "tb/uvm/seq/nr_vseqs.sv",
+        "rtl/top/nr_pdsch_tx_top.sv"
+      ],
+      "triage_hint": "Simulation watchdog timeout or UVM_FATAL; verify slot_cfg capacity check vs. TB byte length and ready/valid flow.",
+      "hit_count": 1,
+      "affected_logs": [
+        "mut_BUG_AXIS_STALL_DUP.log"
+      ],
+      "sample_raw_line": "UVM_FATAL src/tb/uvm/seq/nr_vseqs.sv(114) @ 2033845000: uvm_test_top.env.v_sqr@@seq [TIMEOUT] Timed out waiting for slot irq_o"
+    },
+    {
+      "cluster_id": "CL-fc30cc1f",
+      "category": "RTL_DATAPATH_CRC",
+      "normalized_signature": "UVM_ERROR src/tb/uvm/env/nr_scoreboard.sv(65) @ <TIME>: uvm_test_top.env.sb [SB_DATA] Word mismatch tap=1 idx=<VAL> got=<VAL> exp=<VAL>",
+      "suspected_rtl": [
+        "rtl/phy/nr_crc_gen.sv"
+      ],
+      "triage_hint": "Stage-1 CRC tap mismatch; check TS 38.212 CRC-24A/16 generator polynomial and LFSR seed.",
+      "hit_count": 1,
+      "affected_logs": [
+        "mut_BUG_CRC_POLY.log"
+      ],
+      "sample_raw_line": "UVM_ERROR src/tb/uvm/env/nr_scoreboard.sv(65) @ 925000: uvm_test_top.env.sb [SB_DATA] Word mismatch tap=1 idx=11 got=0x31626ebf exp=0x371eecbf"
+    }
+  ],
+  "coverage_holes": [
+    {
+      "scope": "sva",
+      "module": "rtl/csr/nr_axi4l_csr.sv",
+      "metric": "AssertionPassZero",
+      "hits": 0,
+      "total": 1,
+      "misses": 1,
+      "pct": 0.0,
+      "detail": "/tb_nr_pdsch_uvm_top/u_dut/u_axi4l_sva/a_axil_aw_stable has Pass Count=0 (Failure Count=0)"
+    },
+    {
+      "scope": "sva",
+      "module": "rtl/csr/nr_axi4l_csr.sv",
+      "metric": "AssertionPassZero",
+      "hits": 0,
+      "total": 1,
+      "misses": 1,
+      "pct": 0.0,
+      "detail": "/tb_nr_pdsch_uvm_top/u_dut/u_axi4l_sva/a_axil_w_stable has Pass Count=0 (Failure Count=0)"
+    },
+    {
+      "scope": "sva",
+      "module": "rtl/csr/nr_axi4l_csr.sv",
+      "metric": "AssertionPassZero",
+      "hits": 0,
+      "total": 1,
+      "misses": 1,
+      "pct": 0.0,
+      "detail": "/tb_nr_pdsch_uvm_top/u_dut/u_axi4l_sva/a_axil_ar_stable has Pass Count=0 (Failure Count=0)"
+    },
+    {
+      "scope": "rtl",
+      "module": "nr_axi4l_csr",
+      "metric": "Toggles",
+      "hits": 884,
+      "total": 1136,
+      "misses": 252,
+      "pct": 77.81,
+      "detail": "nr_axi4l_csr Toggles at 77.81% (884/1136, 252 misses)"
+    },
+    {
+      "scope": "rtl",
+      "module": "nr_ifft_cp",
+      "metric": "Expressions",
+      "hits": 4,
+      "total": 5,
+      "misses": 1,
+      "pct": 80.0,
+      "detail": "nr_ifft_cp Expressions at 80.00% (4/5, 1 misses)"
+    },
+    {
+      "scope": "rtl",
+      "module": "nr_pdsch_tx_top",
+      "metric": "Conditions",
+      "hits": 24,
+      "total": 29,
+      "misses": 5,
+      "pct": 82.75,
+      "detail": "nr_pdsch_tx_top Conditions at 82.75% (24/29, 5 misses)"
+    },
+    {
+      "scope": "rtl",
+      "module": "nr_phy_pkg",
+      "metric": "Statements",
+      "hits": 175,
+      "total": 209,
+      "misses": 34,
+      "pct": 83.73,
+      "detail": "nr_phy_pkg Statements at 83.73% (175/209, 34 misses)"
+    },
+    {
+      "scope": "rtl",
+      "module": "nr_gold_scrambler",
+      "metric": "Toggles",
+      "hits": 597,
+      "total": 708,
+      "misses": 111,
+      "pct": 84.32,
+      "detail": "nr_gold_scrambler Toggles at 84.32% (597/708, 111 misses)"
+    },
+    {
+      "scope": "rtl",
+      "module": "nr_axi4l_csr",
+      "metric": "Conditions",
+      "hits": 17,
+      "total": 20,
+      "misses": 3,
+      "pct": 85.0,
+      "detail": "nr_axi4l_csr Conditions at 85.00% (17/20, 3 misses)"
+    },
+    {
+      "scope": "rtl",
+      "module": "nr_gold_scrambler",
+      "metric": "Expressions",
+      "hits": 7,
+      "total": 8,
+      "misses": 1,
+      "pct": 87.5,
+      "detail": "nr_gold_scrambler Expressions at 87.50% (7/8, 1 misses)"
+    },
+    {
+      "scope": "rtl",
+      "module": "nr_ifft_cp",
+      "metric": "Conditions",
+      "hits": 19,
+      "total": 21,
+      "misses": 2,
+      "pct": 90.47,
+      "detail": "nr_ifft_cp Conditions at 90.47% (19/21, 2 misses)"
+    },
+    {
+      "scope": "rtl",
+      "module": "nr_ifft_cp",
+      "metric": "FSM Transitions",
+      "hits": 10,
+      "total": 11,
+      "misses": 1,
+      "pct": 90.9,
+      "detail": "nr_ifft_cp FSM Transitions at 90.90% (10/11, 1 misses)"
+    },
+    {
+      "scope": "rtl",
+      "module": "nr_re_dmrs_mapper",
+      "metric": "Toggles",
+      "hits": 800,
+      "total": 877,
+      "misses": 77,
+      "pct": 91.22,
+      "detail": "nr_re_dmrs_mapper Toggles at 91.22% (800/877, 77 misses)"
+    },
+    {
+      "scope": "rtl",
+      "module": "nr_qam_mapper",
+      "metric": "Toggles",
+      "hits": 349,
+      "total": 382,
+      "misses": 33,
+      "pct": 91.36,
+      "detail": "nr_qam_mapper Toggles at 91.36% (349/382, 33 misses)"
+    },
+    {
+      "scope": "rtl",
+      "module": "nr_crc_gen",
+      "metric": "Conditions",
+      "hits": 11,
+      "total": 12,
+      "misses": 1,
+      "pct": 91.66,
+      "detail": "nr_crc_gen Conditions at 91.66% (11/12, 1 misses)"
+    },
+    {
+      "scope": "rtl",
+      "module": "nr_qam_mapper",
+      "metric": "Expressions",
+      "hits": 11,
+      "total": 12,
+      "misses": 1,
+      "pct": 91.66,
+      "detail": "nr_qam_mapper Expressions at 91.66% (11/12, 1 misses)"
+    },
+    {
+      "scope": "rtl",
+      "module": "nr_re_dmrs_mapper",
+      "metric": "FSM Transitions",
+      "hits": 11,
+      "total": 12,
+      "misses": 1,
+      "pct": 91.66,
+      "detail": "nr_re_dmrs_mapper FSM Transitions at 91.66% (11/12, 1 misses)"
+    },
+    {
+      "scope": "rtl",
+      "module": "nr_pdsch_tx_top",
+      "metric": "Expressions",
+      "hits": 53,
+      "total": 57,
+      "misses": 4,
+      "pct": 92.98,
+      "detail": "nr_pdsch_tx_top Expressions at 92.98% (53/57, 4 misses)"
+    }
+  ],
+  "uvm_constraint_suggestions": [
+    {
+      "module": "rtl/csr/nr_axi4l_csr.sv",
+      "scope": "sva",
+      "metric": "AssertionPassZero",
+      "current_pct": "0.00%",
+      "edit_target": "tb/uvm/agents/axi4l_agent/axi4l_driver.sv",
+      "rtl_ref": "rtl/csr/nr_axi4l_csr.sv",
+      "recommendation": "Issue back-to-back overlapping AW/W transfers while bready==0 in axi4l_driver so awready deasserts under awvalid."
+    },
+    {
+      "module": "rtl/csr/nr_axi4l_csr.sv",
+      "scope": "sva",
+      "metric": "AssertionPassZero",
+      "current_pct": "0.00%",
+      "edit_target": "tb/uvm/agents/axi4l_agent/axi4l_driver.sv",
+      "rtl_ref": "rtl/csr/nr_axi4l_csr.sv",
+      "recommendation": "Drive W-before-AW writes back-to-back while bready==0 to exercise wready==0 backpressure."
+    },
+    {
+      "module": "rtl/csr/nr_axi4l_csr.sv",
+      "scope": "sva",
+      "metric": "AssertionPassZero",
+      "current_pct": "0.00%",
+      "edit_target": "tb/uvm/agents/axi4l_agent/axi4l_driver.sv",
+      "rtl_ref": "rtl/csr/nr_axi4l_csr.sv",
+      "recommendation": "Issue pipelined AR reads while rvalid && !rready to hold arready==0 during active arvalid."
+    },
+    {
+      "module": "nr_axi4l_csr",
+      "scope": "rtl",
+      "metric": "Toggles",
+      "current_pct": "77.81%",
+      "edit_target": "tb/uvm/seq/nr_vseqs.sv",
+      "rtl_ref": "rtl/**/nr_axi4l_csr.sv",
+      "recommendation": "Drive full-range dynamic bit patterns on nr_axi4l_csr (e.g., upper RNTI/N_ID bits, max PERF_CYC/PKT_CNT saturation or read-only tie-offs verification)."
+    },
+    {
+      "module": "nr_ifft_cp",
+      "scope": "rtl",
+      "metric": "Expressions",
+      "current_pct": "80.00%",
+      "edit_target": "tb/uvm/agents/axis_agent/axis_driver.sv",
+      "rtl_ref": "rtl/**/nr_ifft_cp.sv",
+      "recommendation": "Pair DBG_TAP_SEL={TAP_CRC,TAP_SCRAM} and interleaved AXI-Lite/AXIS backpressure in nr_cdv_closure_vseq to exercise remaining Expressions terms in nr_ifft_cp."
+    },
+    {
+      "module": "nr_pdsch_tx_top",
+      "scope": "rtl",
+      "metric": "Conditions",
+      "current_pct": "82.75%",
+      "edit_target": "tb/uvm/agents/axis_agent/axis_driver.sv",
+      "rtl_ref": "rtl/**/nr_pdsch_tx_top.sv",
+      "recommendation": "Pair DBG_TAP_SEL={TAP_CRC,TAP_SCRAM} and interleaved AXI-Lite/AXIS backpressure in nr_cdv_closure_vseq to exercise remaining Conditions terms in nr_pdsch_tx_top."
+    },
+    {
+      "module": "nr_phy_pkg",
+      "scope": "rtl",
+      "metric": "Statements",
+      "current_pct": "83.73%",
+      "edit_target": "rtl/pkg/nr_phy_pkg.sv",
+      "rtl_ref": "rtl/pkg/nr_phy_pkg.sv",
+      "recommendation": "Audit helper branches in nr_phy_pkg (e.g., shift==0 edge in calc_tb_cap or wrap unused paths)."
+    },
+    {
+      "module": "nr_gold_scrambler",
+      "scope": "rtl",
+      "metric": "Toggles",
+      "current_pct": "84.32%",
+      "edit_target": "tb/uvm/seq/nr_vseqs.sv",
+      "rtl_ref": "rtl/**/nr_gold_scrambler.sv",
+      "recommendation": "Drive full-range dynamic bit patterns on nr_gold_scrambler (e.g., upper RNTI/N_ID bits, max PERF_CYC/PKT_CNT saturation or read-only tie-offs verification)."
+    },
+    {
+      "module": "nr_axi4l_csr",
+      "scope": "rtl",
+      "metric": "Conditions",
+      "current_pct": "85.00%",
+      "edit_target": "tb/uvm/agents/axis_agent/axis_driver.sv",
+      "rtl_ref": "rtl/**/nr_axi4l_csr.sv",
+      "recommendation": "Pair DBG_TAP_SEL={TAP_CRC,TAP_SCRAM} and interleaved AXI-Lite/AXIS backpressure in nr_cdv_closure_vseq to exercise remaining Conditions terms in nr_axi4l_csr."
+    },
+    {
+      "module": "nr_gold_scrambler",
+      "scope": "rtl",
+      "metric": "Expressions",
+      "current_pct": "87.50%",
+      "edit_target": "tb/uvm/agents/axis_agent/axis_driver.sv",
+      "rtl_ref": "rtl/**/nr_gold_scrambler.sv",
+      "recommendation": "Pair DBG_TAP_SEL={TAP_CRC,TAP_SCRAM} and interleaved AXI-Lite/AXIS backpressure in nr_cdv_closure_vseq to exercise remaining Expressions terms in nr_gold_scrambler."
+    },
+    {
+      "module": "nr_ifft_cp",
+      "scope": "rtl",
+      "metric": "Conditions",
+      "current_pct": "90.47%",
+      "edit_target": "tb/uvm/agents/axis_agent/axis_driver.sv",
+      "rtl_ref": "rtl/**/nr_ifft_cp.sv",
+      "recommendation": "Pair DBG_TAP_SEL={TAP_CRC,TAP_SCRAM} and interleaved AXI-Lite/AXIS backpressure in nr_cdv_closure_vseq to exercise remaining Conditions terms in nr_ifft_cp."
+    },
+    {
+      "module": "nr_ifft_cp",
+      "scope": "rtl",
+      "metric": "FSM Transitions",
+      "current_pct": "90.90%",
+      "edit_target": "tb/uvm/seq/nr_vseqs.sv",
+      "rtl_ref": "rtl/**/nr_ifft_cp.sv",
+      "recommendation": "Sweep mid-slot CTRL.SOFT_RST delays tightly across nr_ifft_cp sub-states (ST_DMRS_SKIP / ST_BITREV) with stall_profile=3 burst backpressure."
+    },
+    {
+      "module": "nr_re_dmrs_mapper",
+      "scope": "rtl",
+      "metric": "Toggles",
+      "current_pct": "91.22%",
+      "edit_target": "tb/uvm/seq/nr_vseqs.sv",
+      "rtl_ref": "rtl/**/nr_re_dmrs_mapper.sv",
+      "recommendation": "Drive full-range dynamic bit patterns on nr_re_dmrs_mapper (e.g., upper RNTI/N_ID bits, max PERF_CYC/PKT_CNT saturation or read-only tie-offs verification)."
+    },
+    {
+      "module": "nr_qam_mapper",
+      "scope": "rtl",
+      "metric": "Toggles",
+      "current_pct": "91.36%",
+      "edit_target": "tb/uvm/seq/nr_vseqs.sv",
+      "rtl_ref": "rtl/**/nr_qam_mapper.sv",
+      "recommendation": "Drive full-range dynamic bit patterns on nr_qam_mapper (e.g., upper RNTI/N_ID bits, max PERF_CYC/PKT_CNT saturation or read-only tie-offs verification)."
+    },
+    {
+      "module": "nr_crc_gen",
+      "scope": "rtl",
+      "metric": "Conditions",
+      "current_pct": "91.66%",
+      "edit_target": "tb/uvm/agents/axis_agent/axis_driver.sv",
+      "rtl_ref": "rtl/**/nr_crc_gen.sv",
+      "recommendation": "Pair DBG_TAP_SEL={TAP_CRC,TAP_SCRAM} and interleaved AXI-Lite/AXIS backpressure in nr_cdv_closure_vseq to exercise remaining Conditions terms in nr_crc_gen."
+    },
+    {
+      "module": "nr_qam_mapper",
+      "scope": "rtl",
+      "metric": "Expressions",
+      "current_pct": "91.66%",
+      "edit_target": "tb/uvm/agents/axis_agent/axis_driver.sv",
+      "rtl_ref": "rtl/**/nr_qam_mapper.sv",
+      "recommendation": "Pair DBG_TAP_SEL={TAP_CRC,TAP_SCRAM} and interleaved AXI-Lite/AXIS backpressure in nr_cdv_closure_vseq to exercise remaining Expressions terms in nr_qam_mapper."
+    },
+    {
+      "module": "nr_re_dmrs_mapper",
+      "scope": "rtl",
+      "metric": "FSM Transitions",
+      "current_pct": "91.66%",
+      "edit_target": "tb/uvm/seq/nr_vseqs.sv",
+      "rtl_ref": "rtl/**/nr_re_dmrs_mapper.sv",
+      "recommendation": "Sweep mid-slot CTRL.SOFT_RST delays tightly across nr_re_dmrs_mapper sub-states (ST_DMRS_SKIP / ST_BITREV) with stall_profile=3 burst backpressure."
+    },
+    {
+      "module": "nr_pdsch_tx_top",
+      "scope": "rtl",
+      "metric": "Expressions",
+      "current_pct": "92.98%",
+      "edit_target": "tb/uvm/agents/axis_agent/axis_driver.sv",
+      "rtl_ref": "rtl/**/nr_pdsch_tx_top.sv",
+      "recommendation": "Pair DBG_TAP_SEL={TAP_CRC,TAP_SCRAM} and interleaved AXI-Lite/AXIS backpressure in nr_cdv_closure_vseq to exercise remaining Expressions terms in nr_pdsch_tx_top."
+    }
+  ]
+}

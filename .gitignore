@@ -1,0 +1,19 @@
+# Build & simulation artifacts
+build/
+work/
+transcript
+*.ucdb
+*.wlf
+*.vstf
+*.vvp
+*.vcd
+*.fst
+*.so
+*.dll
+*.o
+*.a
+*.log
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo

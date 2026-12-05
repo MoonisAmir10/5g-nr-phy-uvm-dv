@@ -1,0 +1,26 @@
+{
+  "top_module": "nr_pdsch_tx_top",
+  "asic_ihp_sg13g2_130nm": {
+    "liberty": "/home/moonis/auto_job_seeker/.eda_tools/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib",
+    "nand2_area_um2": 7.2576,
+    "stdcell_count": 36517,
+    "seq_cell_count": 870,
+    "mem_macro_count": 9,
+    "logic_area_um2": 386726.58,
+    "logic_area_mm2": 0.38673,
+    "seq_area_um2": 42620.26,
+    "seq_area_pct": 11.02,
+    "comb_area_um2": 344106.33,
+    "gate_equivalents": 53286
+  },
+  "fpga_xilinx_xc7": {
+    "luts": 5419,
+    "ffs": 870,
+    "dsp48e1": 49,
+    "mem_v2": 9,
+    "ramb18e1": 0,
+    "ramb36e1": 0,
+    "carry4": 632,
+    "io_bufs": 183
+  }
+}

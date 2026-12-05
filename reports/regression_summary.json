@@ -1,0 +1,272 @@
+{
+  "generated_at_utc": "2026-12-05T07:59:04+00:00",
+  "project_root": "/home/moonis/auto_job_seeker/projects/5g-nr-phy-uvm-dv",
+  "overall_status": "PASS",
+  "questa_cdv_runs": [
+    {
+      "run_tag": "nr_ral_test_s101",
+      "test_name": "nr_ral_test",
+      "seed": 101,
+      "plusargs": "",
+      "slots_verified": 0,
+      "max_evm_pct": 0.0,
+      "cg_phy_slot_pct": 0.0,
+      "cg_err_events_pct": 40.0,
+      "uvm_errors": 0,
+      "uvm_fatals": 0,
+      "sva_errors": 0,
+      "saw_summary": true,
+      "status": "PASS"
+    },
+    {
+      "run_tag": "nr_directed_phy_test_s101",
+      "test_name": "nr_directed_phy_test",
+      "seed": 101,
+      "plusargs": "",
+      "slots_verified": 30,
+      "max_evm_pct": 0.0204,
+      "cg_phy_slot_pct": 100.0,
+      "cg_err_events_pct": 10.0,
+      "uvm_errors": 0,
+      "uvm_fatals": 0,
+      "sva_errors": 0,
+      "saw_summary": true,
+      "status": "PASS"
+    },
+    {
+      "run_tag": "nr_cdv_closure_test_s101",
+      "test_name": "nr_cdv_closure_test",
+      "seed": 101,
+      "plusargs": "",
+      "slots_verified": 7,
+      "max_evm_pct": 0.0219,
+      "cg_phy_slot_pct": 76.41,
+      "cg_err_events_pct": 20.0,
+      "uvm_errors": 0,
+      "uvm_fatals": 0,
+      "sva_errors": 0,
+      "saw_summary": true,
+      "status": "PASS"
+    },
+    {
+      "run_tag": "nr_error_corner_test_s101",
+      "test_name": "nr_error_corner_test",
+      "seed": 101,
+      "plusargs": "",
+      "slots_verified": 4,
+      "max_evm_pct": 0.0185,
+      "cg_phy_slot_pct": 55.06,
+      "cg_err_events_pct": 70.0,
+      "uvm_errors": 0,
+      "uvm_fatals": 0,
+      "sva_errors": 0,
+      "saw_summary": true,
+      "status": "PASS"
+    },
+    {
+      "run_tag": "nr_rand_stress_test_s101",
+      "test_name": "nr_rand_stress_test",
+      "seed": 101,
+      "plusargs": "+NUM_SLOTS=20",
+      "slots_verified": 21,
+      "max_evm_pct": 0.0221,
+      "cg_phy_slot_pct": 80.38,
+      "cg_err_events_pct": 10.0,
+      "uvm_errors": 0,
+      "uvm_fatals": 0,
+      "sva_errors": 0,
+      "saw_summary": true,
+      "status": "PASS"
+    },
+    {
+      "run_tag": "nr_rand_stress_test_s202",
+      "test_name": "nr_rand_stress_test",
+      "seed": 202,
+      "plusargs": "+NUM_SLOTS=20",
+      "slots_verified": 21,
+      "max_evm_pct": 0.0225,
+      "cg_phy_slot_pct": 86.79,
+      "cg_err_events_pct": 10.0,
+      "uvm_errors": 0,
+      "uvm_fatals": 0,
+      "sva_errors": 0,
+      "saw_summary": true,
+      "status": "PASS"
+    },
+    {
+      "run_tag": "nr_rand_stress_test_s303",
+      "test_name": "nr_rand_stress_test",
+      "seed": 303,
+      "plusargs": "+NUM_SLOTS=20",
+      "slots_verified": 21,
+      "max_evm_pct": 0.0187,
+      "cg_phy_slot_pct": 83.91,
+      "cg_err_events_pct": 10.0,
+      "uvm_errors": 0,
+      "uvm_fatals": 0,
+      "sva_errors": 0,
+      "saw_summary": true,
+      "status": "PASS"
+    }
+  ],
+  "questa_totals": {
+    "num_runs": 7,
+    "passed_runs": 7,
+    "failed_runs": 0,
+    "total_slots_verified": 104
+  },
+  "coverage_summary": {
+    "rtl_raw_total_pct": 92.16,
+    "rtl_signedoff_total_pct": 95.09,
+    "rtl_signedoff_metrics": {
+      "Branches": {
+        "bins": 295,
+        "hits": 290,
+        "misses": 5,
+        "pct": 98.3
+      },
+      "Conditions": {
+        "bins": 127,
+        "hits": 115,
+        "misses": 12,
+        "pct": 90.55
+      },
+      "Expressions": {
+        "bins": 141,
+        "hits": 133,
+        "misses": 8,
+        "pct": 94.32
+      },
+      "FSM States": {
+        "bins": 13,
+        "hits": 13,
+        "misses": 0,
+        "pct": 100.0
+      },
+      "FSM Transitions": {
+        "bins": 25,
+        "hits": 23,
+        "misses": 2,
+        "pct": 92.0
+      },
+      "Statements": {
+        "bins": 580,
+        "hits": 576,
+        "misses": 4,
+        "pct": 99.31
+      },
+      "Toggles": {
+        "bins": 6267,
+        "hits": 5714,
+        "misses": 553,
+        "pct": 91.17
+      }
+    },
+    "functional_covergroup_bins": {
+      "bins": 82,
+      "hits": 82,
+      "misses": 0,
+      "pct": 100.0
+    },
+    "sva_assertions": {
+      "bins": 20,
+      "hits": 17,
+      "misses": 3,
+      "pct": 85.0
+    }
+  },
+  "mutation_audit": {
+    "total": 10,
+    "caught": 10,
+    "detection_pct": 100.0,
+    "mutants": [
+      {
+        "bug_macro": "BUG_AXIS_STALL_DUP",
+        "log_file": "/home/moonis/auto_job_seeker/projects/5g-nr-phy-uvm-dv/build/questa/mutations/mut_BUG_AXIS_STALL_DUP.log",
+        "uvm_errors": 0,
+        "uvm_fatals": 1,
+        "sva_hits": 2,
+        "status": "CAUGHT"
+      },
+      {
+        "bug_macro": "BUG_CP_DROP1",
+        "log_file": "/home/moonis/auto_job_seeker/projects/5g-nr-phy-uvm-dv/build/questa/mutations/mut_BUG_CP_DROP1.log",
+        "uvm_errors": 20,
+        "uvm_fatals": 0,
+        "sva_hits": 19,
+        "status": "CAUGHT"
+      },
+      {
+        "bug_macro": "BUG_CRC_POLY",
+        "log_file": "/home/moonis/auto_job_seeker/projects/5g-nr-phy-uvm-dv/build/questa/mutations/mut_BUG_CRC_POLY.log",
+        "uvm_errors": 20,
+        "uvm_fatals": 0,
+        "sva_hits": 0,
+        "status": "CAUGHT"
+      },
+      {
+        "bug_macro": "BUG_CSR_W1C_STICKY",
+        "log_file": "/home/moonis/auto_job_seeker/projects/5g-nr-phy-uvm-dv/build/questa/mutations/mut_BUG_CSR_W1C_STICKY.log",
+        "uvm_errors": 1,
+        "uvm_fatals": 0,
+        "sva_hits": 0,
+        "status": "CAUGHT"
+      },
+      {
+        "bug_macro": "BUG_DMRS_POS",
+        "log_file": "/home/moonis/auto_job_seeker/projects/5g-nr-phy-uvm-dv/build/questa/mutations/mut_BUG_DMRS_POS.log",
+        "uvm_errors": 20,
+        "uvm_fatals": 0,
+        "sva_hits": 0,
+        "status": "CAUGHT"
+      },
+      {
+        "bug_macro": "BUG_IFFT_CONJ",
+        "log_file": "/home/moonis/auto_job_seeker/projects/5g-nr-phy-uvm-dv/build/questa/mutations/mut_BUG_IFFT_CONJ.log",
+        "uvm_errors": 20,
+        "uvm_fatals": 0,
+        "sva_hits": 0,
+        "status": "CAUGHT"
+      },
+      {
+        "bug_macro": "BUG_IFFT_OVF_WRAP",
+        "log_file": "/home/moonis/auto_job_seeker/projects/5g-nr-phy-uvm-dv/build/questa/mutations/mut_BUG_IFFT_OVF_WRAP.log",
+        "uvm_errors": 7,
+        "uvm_fatals": 0,
+        "sva_hits": 0,
+        "status": "CAUGHT"
+      },
+      {
+        "bug_macro": "BUG_QAM256_SCALE",
+        "log_file": "/home/moonis/auto_job_seeker/projects/5g-nr-phy-uvm-dv/build/questa/mutations/mut_BUG_QAM256_SCALE.log",
+        "uvm_errors": 20,
+        "uvm_fatals": 0,
+        "sva_hits": 0,
+        "status": "CAUGHT"
+      },
+      {
+        "bug_macro": "BUG_SCRAM_CINIT",
+        "log_file": "/home/moonis/auto_job_seeker/projects/5g-nr-phy-uvm-dv/build/questa/mutations/mut_BUG_SCRAM_CINIT.log",
+        "uvm_errors": 20,
+        "uvm_fatals": 0,
+        "sva_hits": 0,
+        "status": "CAUGHT"
+      },
+      {
+        "bug_macro": "BUG_SCRAM_NC_OFF1",
+        "log_file": "/home/moonis/auto_job_seeker/projects/5g-nr-phy-uvm-dv/build/questa/mutations/mut_BUG_SCRAM_NC_OFF1.log",
+        "uvm_errors": 20,
+        "uvm_fatals": 0,
+        "sva_hits": 0,
+        "status": "CAUGHT"
+      }
+    ]
+  },
+  "artifacts_present": {
+    "verilator_sim_bin": true,
+    "cmodel_unit_bin": true,
+    "phase4_merged_ucdb": true,
+    "phase4_signedoff_ucdb": true
+  },
+  "command_runs": []
+}

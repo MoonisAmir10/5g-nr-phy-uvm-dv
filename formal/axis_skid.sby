@@ -1,0 +1,17 @@
+[options]
+mode bmc
+depth 24
+aigsmt none
+
+[engines]
+abc bmc3
+
+[script]
+read -formal -sv axis_skid_buf.sv
+read -formal -sv axis_skid_formal.sv
+prep -top axis_skid_formal
+opt -full
+
+[files]
+rtl/common/axis_skid_buf.sv
+formal/axis_skid_formal.sv
